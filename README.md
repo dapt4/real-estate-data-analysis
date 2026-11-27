@@ -1,94 +1,113 @@
-# Real Estate Data Analysis
+# Real Estate Data Analysis — Valladolid
 
-An exploratory data analysis project focused on residential property listings in Spain, using Python and Pandas.
+An exploratory data analysis project focused on residential property listings in Valladolid, Spain, using Python and Pandas.
 
-## About the Project
+The project explores the process of inspecting, cleaning, transforming and analyzing real estate data, starting with the preparation of a raw dataset and an initial analysis of publication trends.
 
-The goal of this project is to explore, clean, normalize, and analyze real estate listing data to identify patterns and insights about the housing market.
+## Dataset
 
-This project is also a practical exercise in data manipulation and exploratory data analysis (EDA).
+The notebook works with a dataset containing 1,000 property listings and the following fields:
 
-## Objectives
+| Column | Description |
+|---|---|
+| `id_anuncio` | Listing identifier |
+| `barrio` | Neighborhood |
+| `precio` | Property price |
+| `metros_cuadrados` | Surface area in square meters |
+| `habitaciones` | Number of rooms |
+| `banos` | Number of bathrooms |
+| `planta` | Floor level |
+| `ascensor` | Elevator availability |
+| `garaje` | Garage availability |
+| `estado` | Property condition |
+| `anio_construccion` | Construction year |
+| `fecha_publicacion` | Listing publication date |
 
-- Clean and normalize raw datasets.
-- Handle missing values and duplicate records.
-- Standardize categorical and numerical features.
-- Convert columns to appropriate data types.
-- Explore property prices and characteristics.
-- Analyze listing trends over time.
-- Identify relationships between property features and prices.
-- Visualize relevant findings.
+The source CSV file is named `pisos_valladolid.csv` and is expected to be available in the project root directory.
+
+## Current Work
+
+### Data inspection and cleaning
+
+- Initial dataset inspection using `info()`, `describe()` and exploratory queries.
+- Standardization of neighborhood names and categorical text.
+- Normalization of price values into integers.
+- Conversion of elevator and garage availability into nullable Boolean values.
+- Conversion of construction years into nullable integers.
+- Parsing publication dates into datetime values, preserving the original date strings.
+- Removal of exact duplicate rows.
+- Basic validation of listing identifiers.
+- Preservation of missing values rather than replacing them with assumed values.
+
+After removing exact duplicates, the dataset contains **982 records**.
+
+### Initial analysis
+
+The first analytical question explores how the number of published listings changes over time.
+
+- Grouping listings by publication month.
+- Counting publications per month.
+- Sorting monthly results by frequency.
+- Visualizing publication counts with Matplotlib.
+
+In the current dataset, February 2026 has the highest number of publications (93), followed by December 2025 (90).
+
+This analysis describes publication activity, not housing demand or completed property sales.
 
 ## Technologies
 
-- Python
+- Python 3.14+
 - Pandas
 - NumPy
 - Matplotlib
 - Jupyter Notebook
-
-## Dataset
-
-The dataset contains residential property listings with information such as:
-
-- Listing ID
-- Neighborhood
-- Property type
-- Floor level
-- Number of rooms
-- Surface area
-- Price
-- Elevator availability
-- Publication date
+- Poetry
 
 ## Project Structure
 
 ```text
 real-estate-data-analysis/
-├── data/
-│   └── raw/
-├── notebooks/
-├── src/
+├── pisos.ipynb
+├── pyproject.toml
+├── poetry.lock
 ├── .gitignore
 └── README.md
 ```
 
-## Current Progress
-
-- [x] Initial data exploration
-- [x] Data type normalization
-- [x] Categorical data cleaning
-- [x] Duplicate removal
-- [x] Date conversion
-- [x] Initial publication trend analysis
-- [ ] Missing value analysis
-- [ ] Exploratory data analysis
-- [ ] Feature relationships and visualizations
-- [ ] Conclusions and findings
-
 ## Getting Started
+
+### Requirements
+
+- Python 3.14 or later
+- Poetry
+
+### Installation
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/real-estate-data-analysis.git
+git clone https://github.com/dapt4/real-estate-data-analysis.git
 cd real-estate-data-analysis
 ```
 
-Install dependencies:
+Install the project dependencies:
 
 ```bash
-pip install pandas numpy matplotlib jupyter
+poetry install
 ```
 
-Start Jupyter:
+Make sure `pisos_valladolid.csv` is available in the project root directory.
+
+### Run the notebook
 
 ```bash
-jupyter notebook
+poetry run jupyter notebook
 ```
+
+Open `pisos.ipynb` to explore the analysis.
 
 ## Project Status
 
 Work in progress.
 
-This is an educational project focused on developing practical skills in data cleaning, manipulation, and exploratory data analysis.
+This repository is a practical project for developing data analysis skills, with an emphasis on understanding data structures, cleaning real-world datasets and progressively applying exploratory data analysis techniques.
