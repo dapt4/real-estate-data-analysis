@@ -1,0 +1,20 @@
+[project]
+name = "practicas-ciencia-datos"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "dapt4",email = "diegodapt18@gmail.com"}
+]
+requires-python = ">=3.14"
+dependencies = [
+    "jupyter (>=1.1.1,<2.0.0)",
+    "numpy (>=2.5.5,<3.0.0)",
+    "pandas (>=3.1.1,<4.0.0)",
+    "scikit-learn (>=1.9.1,<2.0.0)",
+    "matplotlib (>=3.11.2,<4.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
